@@ -377,43 +377,15 @@ document.addEventListener('drop', (e) => {
   if (file) loadFromFile(file);
 });
 
-// ── Default placeholder: floating sphere ──
-function placeDefaultSphere() {
-  clearModel();
-
-  const radius = Math.min(FRAME_H, FRAME_D) * 0.22;
-  const geom = new THREE.SphereGeometry(radius, 48, 32);
-  const mat = new THREE.MeshStandardMaterial({
-    color: 0xffe9a0,
-    roughness: 0.35,
-    metalness: 0.15,
-    emissive: 0x4a3a1a,
-    emissiveIntensity: 0.4,
-  });
-  const sphere = new THREE.Mesh(geom, mat);
-  sphere.castShadow = true;
-
-  const group = new THREE.Group();
-  group.add(sphere);
-  group.position.copy(FRAME_CENTER);
-  group.userData.isDefault = true;
-
-  scene.add(group);
-  currentModel = group;
-
-  document.getElementById('model-name').textContent = '';
-  document.getElementById('loading').classList.add('hidden');
-}
-placeDefaultSphere();
+// ── Default model ──
+loadFromURL(
+  './assets/mimi-opt-sbf-ristretto-tortoise-with-marbled-opal_wide.glb',
+  'mimi-opt-sbf-ristretto-tortoise-with-marbled-opal_wide.glb'
+);
 
 // ── Refit on resize ──
 function refitCurrentModel() {
   if (!currentModel) return;
-
-  if (currentModel.userData.isDefault) {
-    placeDefaultSphere();
-    return;
-  }
 
   const data = currentModel.userData;
   if (!data.gltfScene || !data.originalSize || !data.originalCenter) return;
