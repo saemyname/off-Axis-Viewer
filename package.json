@@ -1,0 +1,14 @@
+{
+  "name": "off-axis-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --outfile=bundle.js --external:three --external:three/*",
+    "dev": "esbuild src/main.js --bundle --format=esm --outfile=bundle.js --external:three --external:three/* --sourcemap --watch",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "esbuild": "^0.20.2"
+  }
+}

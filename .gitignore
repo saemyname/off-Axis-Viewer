@@ -3,3 +3,8 @@ node_modules/
 *.log
 .vscode/
 .idea/
+bundle.js.map
+
+# Source kept local — only bundle.js is published
+src/
+
