@@ -30,6 +30,10 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000` in a Chromium browser, allow webcam access, and upload a `.glb`. A local server is required — `file://` blocks ES module imports and webcam.
 
+## Default model
+
+The eyewear frame that loads by default (`assets/frame-c-tortoise.glb`) is my own work: I designed and modelled it. It is not a commercial product.
+
 ## Stack
 
 three.js 0.176 · MediaPipe Face Landmarker · AgX · HDRI from [Poly Haven](https://polyhaven.com)
